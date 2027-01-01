@@ -109,10 +109,7 @@ Real desktop captures (`1440×900`) from the running React + Express + MySQL 8.0
 | :---: | :---: |
 | ![Infrastructure Incidents](docs/assets/screenshots/06-incidents.png) | ![Incident Detail](docs/assets/screenshots/14-incident-detail.png) |
 
-<details>
-<summary><b>📦 View More: Directory, Password Reset Center, Users, Notifications, Software & M365</b></summary>
-
-<br />
+### Directory, Users, Notifications & Licensing
 
 | 👥 Employee Directory & AD Status | 🔑 Password Reset Center |
 | :---: | :---: |
@@ -129,8 +126,6 @@ Real desktop captures (`1440×900`) from the running React + Express + MySQL 8.0
 | 🧾 Employee — My Assigned IT Assets |
 | :---: |
 | ![Employee My Assets](docs/assets/screenshots/11-my-assets.png) |
-
-</details>
 
 ---
 
