@@ -1,0 +1,123 @@
+#!/usr/bin/env bash
+# CloudDesk ITSM EC2 Bootstrap — Ubuntu 24.04 LTS
+set -euo pipefail
+export DEBIAN_FRONTEND=noninteractive
+
+# 1. Create 2 GiB swap so 1 GiB t4g.micro/t3.micro stays responsive during npm/MySQL
+if [[ ! -f /swapfile ]]; then
+  fallocate -l 2G /swapfile
+  chmod 600 /swapfile
+  mkswap /swapfile
+  swapon /swapfile
+  echo '/swapfile none swap sw 0 0' >> /etc/fstab
+fi
+
+# 2. Core packages (Nginx, curl, unzip, jq, logrotate, native addon fallback build tools)
+apt-get update -y
+apt-get install -y ca-certificates curl gnupg unzip jq nginx logrotate build-essential python3
+
+# 3. Node.js 22 LTS + PM2
+install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg
+echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_22.x nodistro main" > /etc/apt/sources.list.d/nodesource.list
+apt-get update -y
+apt-get install -y nodejs
+npm install -g pm2
+
+# 4. AWS CLI v2 (architecture-aware)
+ARCH="$(uname -m)"
+if [[ "$ARCH" == "aarch64" ]]; then
+  AWS_ZIP="awscli-exe-linux-aarch64.zip"
+else
+  AWS_ZIP="awscli-exe-linux-x86_64.zip"
+fi
+curl -fsSL "https://awscli.amazonaws.com/$${AWS_ZIP}" -o /tmp/awscliv2.zip
+unzip -q /tmp/awscliv2.zip -d /tmp
+/tmp/aws/install --update
+rm -rf /tmp/aws /tmp/awscliv2.zip
+
+# 5. Optional local MySQL 8.0 (Option B — strictly bound to loopback 127.0.0.1!)
+%{ if install_local_mysql ~}
+apt-get install -y mysql-server
+cat > /etc/mysql/mysql.conf.d/99-clouddesk-lowmem.cnf <<'MYSQLCFG'
+[mysqld]
+bind-address = 127.0.0.1
+mysqlx-bind-address = 127.0.0.1
+innodb_buffer_pool_size = 128M
+performance_schema = OFF
+max_connections = 40
+MYSQLCFG
+systemctl enable mysql
+systemctl restart mysql
+%{ endif ~}
+
+# 6. Dedicated non-root application user & protected directories
+id -u appuser >/dev/null 2>&1 || useradd --system --create-home --shell /bin/bash appuser
+mkdir -p /opt/clouddesk/backend /opt/clouddesk/frontend /var/lib/clouddesk/uploads /var/backups/clouddesk /etc/clouddesk /var/log/clouddesk
+chown -R appuser:appuser /opt/clouddesk /var/lib/clouddesk /var/log/clouddesk
+chmod 750 /var/lib/clouddesk/uploads /etc/clouddesk
+chown root:www-data /etc/clouddesk
+chmod 700 /var/backups/clouddesk
+
+cat > /etc/logrotate.d/clouddesk <<'LOGROTATE'
+/var/log/clouddesk/*.log {
+    daily
+    rotate 7
+    compress
+    missingok
+    notifempty
+    copytruncate
+}
+LOGROTATE
+
+%{ if enforce_origin_verify ~}
+cat > /etc/clouddesk/origin_verify.conf <<'HDR'
+if ($http_x_origin_verify != "${origin_verify_header}") {
+    return 403;
+}
+HDR
+chmod 640 /etc/clouddesk/origin_verify.conf
+chown root:www-data /etc/clouddesk/origin_verify.conf
+%{ else ~}
+: > /etc/clouddesk/origin_verify.conf
+chmod 640 /etc/clouddesk/origin_verify.conf
+chown root:www-data /etc/clouddesk/origin_verify.conf
+%{ endif ~}
+
+# 7. CloudWatch Agent (minimal low-cost log shipping only — no custom high-cardinality metrics)
+if [[ "$ARCH" == "aarch64" ]]; then
+  CWA_DEB="https://amazoncloudwatch-agent.s3.amazonaws.com/ubuntu/arm64/latest/amazon-cloudwatch-agent.deb"
+else
+  CWA_DEB="https://amazoncloudwatch-agent.s3.amazonaws.com/ubuntu/amd64/latest/amazon-cloudwatch-agent.deb"
+fi
+curl -fsSL "$${CWA_DEB}" -o /tmp/amazon-cloudwatch-agent.deb
+dpkg -i /tmp/amazon-cloudwatch-agent.deb
+rm -f /tmp/amazon-cloudwatch-agent.deb
+
+cat > /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json <<CWCFG
+{
+  "agent": { "region": "${aws_region}" },
+  "logs": {
+    "logs_collected": {
+      "files": {
+        "collect_list": [
+          {
+            "file_path": "/var/log/clouddesk/api-out.log",
+            "log_group_name": "${app_log_group_name}",
+            "log_stream_name": "{instance_id}/api-out"
+          },
+          {
+            "file_path": "/var/log/nginx/error.log",
+            "log_group_name": "${nginx_error_log_group}",
+            "log_stream_name": "{instance_id}/nginx-error"
+          }
+        ]
+      }
+    }
+  }
+}
+CWCFG
+/opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-config -m ec2 -s -c file:/opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json || true
+
+systemctl enable nginx
+systemctl restart nginx

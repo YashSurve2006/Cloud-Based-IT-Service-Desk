@@ -1,0 +1,72 @@
+# CloudDesk ITSM — Nginx Reverse Proxy & SPA Configuration
+# Install to /etc/nginx/sites-available/clouddesk and symlink into sites-enabled/
+# Ensure /etc/clouddesk/origin_verify.conf exists (created by EC2 user_data).
+# Note: Nginx drops server-level add_header directives inside any location block
+# that defines its own add_header, so security headers are repeated intentionally.
+
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name _;
+
+    server_tokens off;
+    client_max_body_size 12m;
+
+    # Reject direct IP bypass requests when CloudFront X-Origin-Verify is enabled
+    include /etc/clouddesk/origin_verify.conf;
+
+    root /opt/clouddesk/frontend/dist;
+    index index.html;
+
+    # Default security headers (inherited by locations without their own add_header)
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+    # Block dotfiles and hidden paths
+    location ~ /\. {
+        deny all;
+        access_log off;
+        log_not_found off;
+    }
+
+    # Backend API reverse proxy (no caching, preserves auth & refresh cookies)
+    location /api/ {
+        proxy_pass http://127.0.0.1:5000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header Connection "";
+        proxy_read_timeout 60s;
+        proxy_send_timeout 60s;
+        add_header Cache-Control "no-store" always;
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    }
+
+    # Long-term cache for Vite content-hashed static assets
+    location /assets/ {
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header X-Frame-Options "DENY" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    }
+
+    # Never cache SPA shell so new deployments take effect immediately
+    location = /index.html {
+        add_header Cache-Control "no-cache" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header X-Frame-Options "DENY" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    }
+
+    # React Router SPA fallback (never affects /api/*)
+    location / {
+        try_files $uri /index.html;
+    }
+}

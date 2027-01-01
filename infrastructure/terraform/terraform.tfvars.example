@@ -1,0 +1,24 @@
+# Copy to terraform.tfvars (gitignored!) and adjust only after AWS activation audit passes.
+# NEVER put secrets, passwords, or access keys in this file.
+# If enable_rds = true, supply db_master_password via: $env:TF_VAR_db_master_password = "..."
+
+aws_region  = "ap-southeast-2"
+aws_profile = "clouddesk-itsm"
+environment = "prod"
+owner       = "clouddesk-itsm-team"
+
+# Recommended Option B (Credit-Saver): fits closest to $10/mo alert budget
+enable_rds               = false
+enable_s3                = true
+enable_sns               = false
+enable_cloudfront        = true
+enable_cloudwatch_alarms = true
+
+ec2_instance_type  = "t4g.micro" # ARM64 ($7.74/mo On-Demand); or "t3.micro" ($9.64/mo x86_64)
+ec2_root_volume_gb = 20
+
+# Leave empty to manage exclusively via AWS SSM Session Manager (port 22 closed)
+admin_ssh_cidr = ""
+
+# Optional email for critical alarms when enable_sns = true
+alert_email = ""

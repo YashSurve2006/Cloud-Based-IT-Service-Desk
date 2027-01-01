@@ -1,0 +1,19 @@
+# Keep Linux deployment scripts and Terraform templates strictly LF
+*.sh text eol=lf
+*.tftpl text eol=lf
+*.tf text eol=lf
+*.tfvars.example text eol=lf
+*.hcl text eol=lf
+*.conf.template text eol=lf
+
+# Normalize standard source & docs
+*.js text eol=lf
+*.jsx text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.json text eol=lf
+*.sql text eol=lf
+*.md text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.ps1 text eol=crlf
