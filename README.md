@@ -34,7 +34,7 @@
 
 <br /><br />
 
-**[Overview](#overview) · [Architecture](#architecture) · [Workflows](#interactive-workflows) · [Modules](#core-modules) · [Security](#security-posture) · [AWS & Terraform](#aws--terraform) · [Quick Start](#quick-start) · [Docs](#documentation-index)**
+**[Overview](#overview) · [Screenshots](#screenshots) · [Architecture](#architecture) · [Workflows](#interactive-workflows) · [Modules](#core-modules) · [Security](#security-posture) · [AWS & Terraform](#aws--terraform) · [Quick Start](#quick-start) · [Docs](#documentation-index)**
 
 </div>
 
@@ -73,6 +73,48 @@
 | Employee Directory, Software & M365 Licenses | ✅ Manage | 👁️ / Permitted Ops | Own Profile Only |
 | User provisioning & System Settings | ✅ | 🚫 `403 Forbidden` | 🚫 `403 Forbidden` |
 | Global immutable Activity Logs & Audit Trail | ✅ | 🚫 `403 Forbidden` | 🚫 `403 Forbidden` |
+
+---
+
+<a id="screenshots"></a>
+## 📸 Live Application Screenshots
+
+Real desktop captures (`1440×900`) from the running React + Express + MySQL 8.0 application (seeded demo accounts — zero mockups).
+
+### Portals & Live Analytics Dashboards
+
+| 🔐 Enterprise Sign-In | 🛠️ Technician Workbench (Live Recharts & SLA) |
+| :---: | :---: |
+| ![Login Page](docs/assets/screenshots/01-login.png) | ![Technician Dashboard](docs/assets/screenshots/02-technician-dashboard.png) |
+
+| 👤 Employee Self-Service Portal | ➕ Create Support Ticket |
+| :---: | :---: |
+| ![Employee Dashboard](docs/assets/screenshots/10-employee-dashboard.png) | ![Create Support Ticket](docs/assets/screenshots/12-create-ticket.png) |
+
+### Tickets, Assets & Incident Management
+
+| 🎫 Tickets Queue (SLA & Filtering) | 💬 Ticket Detail & Internal IT Notes |
+| :---: | :---: |
+| ![Tickets List](docs/assets/screenshots/03-tickets-list.png) | ![Ticket Detail](docs/assets/screenshots/04-ticket-detail.png) |
+
+| 💻 IT Assets Directory (30 Devices) | 🚨 Infrastructure Incidents |
+| :---: | :---: |
+| ![Assets Inventory](docs/assets/screenshots/05-assets-inventory.png) | ![Infrastructure Incidents](docs/assets/screenshots/06-incidents.png) |
+
+<details>
+<summary><b>📦 View More: Software Inventory, Microsoft 365 Licenses & Employee Assets</b></summary>
+
+<br />
+
+| 📦 Software Inventory & Masked Keys | 🏢 Microsoft 365 E1 / E3 / E5 Licenses |
+| :---: | :---: |
+| ![Software Inventory](docs/assets/screenshots/08-software-inventory.png) | ![Microsoft 365 Licenses](docs/assets/screenshots/09-m365-licenses.png) |
+
+| 🧾 Employee — My Assigned IT Assets |
+| :---: |
+| ![Employee My Assets](docs/assets/screenshots/11-my-assets.png) |
+
+</details>
 
 ---
 
