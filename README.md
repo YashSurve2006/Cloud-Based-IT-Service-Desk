@@ -2,8 +2,8 @@
 
 <div align="center">
 
-<!-- Animated Hero Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1d4ed8,100:0ea5e9&height=210&section=header&text=CloudDesk%20ITSM&fontSize=56&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Cloud-Based%20IT%20Service%20Desk%20%26%20Infrastructure%20Management&descAlignY=58&descSize=18" width="100%" alt="CloudDesk ITSM Banner" />
+<!-- Animated Local SVG Hero Banner (100% self-contained, zero external dependencies) -->
+![CloudDesk ITSM Banner](docs/assets/banner.svg)
 
 <!-- Animated Typing Tagline -->
 <a href="https://github.com/YashSurve2006/Cloud-Based-IT-Service-Desk">
@@ -413,6 +413,6 @@ AWS_SNS_CRITICAL_TOPIC_ARN=
 
 **[⬆ Back to Top](#top)**
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0ea5e9,50:1d4ed8,100:0f172a&height=120&section=footer" width="100%" alt="CloudDesk ITSM Footer" />
+![CloudDesk ITSM Footer](docs/assets/footer.svg)
 
 </div>

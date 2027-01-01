@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="CloudDesk ITSM Banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120">
+        <animate attributeName="stop-color" values="#0b1120;#0f172a;#172554;#0b1120" dur="10s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="55%" stop-color="#1d4ed8">
+        <animate attributeName="stop-color" values="#1d4ed8;#2563eb;#1e40af;#1d4ed8" dur="10s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="100%" stop-color="#0284c7">
+        <animate attributeName="stop-color" values="#0284c7;#0ea5e9;#0369a1;#0284c7" dur="10s" repeatCount="indefinite" />
+      </stop>
+    </linearGradient>
+
+    <radialGradient id="glow1" cx="20%" cy="30%" r="45%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="glow2" cx="85%" cy="20%" r="40%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#bae6fd" />
+    </linearGradient>
+
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" />
+    </pattern>
+
+    <clipPath id="card">
+      <rect width="1200" height="260" rx="18" ry="18" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <!-- Background -->
+    <rect width="1200" height="260" fill="url(#bg)" />
+    <rect width="1200" height="260" fill="url(#grid)" />
+    <rect width="1200" height="260" fill="url(#glow1)" />
+    <rect width="1200" height="260" fill="url(#glow2)" />
+
+    <!-- Subtle floating particles -->
+    <circle cx="140" cy="60" r="3" fill="#7dd3fc" opacity="0.6">
+      <animate attributeName="cy" values="60;44;60" dur="5s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="960" cy="70" r="2.5" fill="#c4b5fd" opacity="0.7">
+      <animate attributeName="cy" values="70;52;70" dur="4.2s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="1070" cy="115" r="4" fill="#38bdf8" opacity="0.45">
+      <animate attributeName="cy" values="115;96;115" dur="6s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="290" cy="190" r="2.5" fill="#bae6fd" opacity="0.55">
+      <animate attributeName="cy" values="190;174;190" dur="4.8s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="840" cy="175" r="3" fill="#93c5fd" opacity="0.5">
+      <animate attributeName="cy" values="175;158;175" dur="5.4s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Animated decorative waves -->
+    <path fill="#ffffff" fill-opacity="0.07">
+      <animate attributeName="d" dur="9s" repeatCount="indefinite"
+        values="M0,205 C220,170 420,235 640,200 C860,165 1040,225 1200,192 L1200,260 L0,260 Z;
+                M0,192 C240,232 450,168 680,206 C900,240 1060,172 1200,204 L1200,260 L0,260 Z;
+                M0,205 C220,170 420,235 640,200 C860,165 1040,225 1200,192 L1200,260 L0,260 Z" />
+    </path>
+    <path fill="#0b1120" fill-opacity="0.24">
+      <animate attributeName="d" dur="7s" repeatCount="indefinite"
+        values="M0,225 C280,198 520,246 780,218 C980,198 1100,234 1200,216 L1200,260 L0,260 Z;
+                M0,216 C260,244 540,196 800,226 C1000,246 1110,204 1200,224 L1200,260 L0,260 Z;
+                M0,225 C280,198 520,246 780,218 C980,198 1100,234 1200,216 L1200,260 L0,260 Z" />
+    </path>
+
+    <!-- Cloud icon badge -->
+    <g transform="translate(88, 66)">
+      <rect x="0" y="0" width="96" height="96" rx="22" fill="#ffffff" fill-opacity="0.12" stroke="#bae6fd" stroke-opacity="0.35" stroke-width="1.5" />
+      <path d="M30 62h38a12 12 0 0 0 1.4-23.9A16 16 0 0 0 38 35a13 13 0 0 0-8 27Z" fill="none" stroke="#e0f2fe" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M44 50l5 5 10-11" fill="none" stroke="#34d399" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <!-- Brand text -->
+    <text x="212" y="109" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="56" font-weight="800" fill="url(#titleGrad)" letter-spacing="-1">
+      CloudDesk ITSM
+    </text>
+    <text x="214" y="144" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="20" font-weight="500" fill="#dbeafe">
+      Cloud-Based IT Service Desk &amp; Infrastructure Management System
+    </text>
+
+    <!-- Subtle metadata pill row -->
+    <g transform="translate(214, 162)">
+      <rect x="0" y="0" width="212" height="28" rx="14" fill="#0f172a" fill-opacity="0.55" stroke="#34d399" stroke-opacity="0.5" stroke-width="1" />
+      <circle cx="16" cy="14" r="4.5" fill="#34d399">
+        <animate attributeName="opacity" values="1;0.35;1" dur="2s" repeatCount="indefinite" />
+      </circle>
+      <text x="29" y="18.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#d1fae5">
+        82/82 Tests • IaC Validated
+      </text>
+
+      <rect x="224" y="0" width="222" height="28" rx="14" fill="#0f172a" fill-opacity="0.55" stroke="#7dd3fc" stroke-opacity="0.45" stroke-width="1" />
+      <text x="240" y="18.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e0f2fe">
+        ap-southeast-2 • Terraform v1.17
+      </text>
+
+      <rect x="458" y="0" width="166" height="28" rx="14" fill="#0f172a" fill-opacity="0.55" stroke="#c4b5fd" stroke-opacity="0.45" stroke-width="1" />
+      <text x="474" y="18.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#ede9fe">
+        29 MySQL 8.0 Tables
+      </text>
+    </g>
+
+    <!-- Right-side mini telemetry card -->
+    <g transform="translate(945, 58)">
+      <rect x="0" y="0" width="190" height="106" rx="14" fill="#0b1120" fill-opacity="0.45" stroke="#7dd3fc" stroke-opacity="0.28" stroke-width="1.2" />
+      <text x="16" y="24" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#7dd3fc" letter-spacing="0.8">SYSTEM STATUS</text>
+      <rect x="16" y="38" width="158" height="18" rx="5" fill="#1e293b" fill-opacity="0.8" />
+      <rect x="16" y="38" width="142" height="18" rx="5" fill="#22c55e" fill-opacity="0.75">
+        <animate attributeName="width" values="132;152;132" dur="4s" repeatCount="indefinite" />
+      </rect>
+      <text x="23" y="51" font-family="Consolas, monospace" font-size="10.5" fill="#f8fafc">API &amp; DB • READY</text>
+
+      <rect x="16" y="66" width="158" height="18" rx="5" fill="#1e293b" fill-opacity="0.8" />
+      <rect x="16" y="66" width="120" height="18" rx="5" fill="#38bdf8" fill-opacity="0.8">
+        <animate attributeName="width" values="108;134;108" dur="5s" repeatCount="indefinite" />
+      </rect>
+      <text x="23" y="79" font-family="Consolas, monospace" font-size="10.5" fill="#f8fafc">TF PLAN • PREPARED</text>
+    </g>
+  </g>
+</svg>

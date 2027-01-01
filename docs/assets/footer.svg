@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 100" width="1200" height="100" role="img" aria-label="CloudDesk ITSM Footer">
+  <defs>
+    <linearGradient id="fbg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="50%" stop-color="#1d4ed8" />
+      <stop offset="100%" stop-color="#0b1120" />
+    </linearGradient>
+    <clipPath id="fclip">
+      <rect width="1200" height="100" rx="14" ry="14" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#fclip)">
+    <rect width="1200" height="100" fill="url(#fbg)" />
+    <path fill="#ffffff" fill-opacity="0.09">
+      <animate attributeName="d" dur="8s" repeatCount="indefinite"
+        values="M0,36 C260,64 520,10 780,38 C980,58 1110,22 1200,34 L1200,0 L0,0 Z;
+                M0,26 C280,8 540,56 820,24 C1010,8 1120,42 1200,26 L1200,0 L0,0 Z;
+                M0,36 C260,64 520,10 780,38 C980,58 1110,22 1200,34 L1200,0 L0,0 Z" />
+    </path>
+    <text x="600" y="64" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#e0f2fe" letter-spacing="0.4">
+      CloudDesk ITSM • React 18 • Node.js • Express • MySQL 8.0 • AWS SDK v3 • Terraform
+    </text>
+  </g>
+</svg>
