@@ -144,7 +144,7 @@ export function EmployeeDirectoryPage() {
                     <td className="px-4 py-3 text-right">
                       <Link
                         to={`/directory/employees/${emp.id}`}
-                        className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                        className="inline-flex whitespace-nowrap rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                       >
                         Open IT Profile
                       </Link>

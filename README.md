@@ -83,13 +83,13 @@ Real desktop captures (`1440×900`) from the running React + Express + MySQL 8.0
 
 ### Portals & Live Analytics Dashboards
 
-| 🔐 Enterprise Sign-In | 🛠️ Technician Workbench (Live Recharts & SLA) |
+| 👑 Admin Operations Overview (Live SQL & SLA) | 🛠️ Technician Workbench (Queue & Workload) |
 | :---: | :---: |
-| ![Login Page](docs/assets/screenshots/01-login.png) | ![Technician Dashboard](docs/assets/screenshots/02-technician-dashboard.png) |
+| ![Admin Dashboard](docs/assets/screenshots/19-admin-dashboard.png) | ![Technician Dashboard](docs/assets/screenshots/02-technician-dashboard.png) |
 
-| 👤 Employee Self-Service Portal | ➕ Create Support Ticket |
+| 👤 Employee Self-Service Portal | 🔐 Enterprise Sign-In |
 | :---: | :---: |
-| ![Employee Dashboard](docs/assets/screenshots/10-employee-dashboard.png) | ![Create Support Ticket](docs/assets/screenshots/12-create-ticket.png) |
+| ![Employee Dashboard](docs/assets/screenshots/10-employee-dashboard.png) | ![Login Page](docs/assets/screenshots/01-login.png) |
 
 ### Tickets, Assets & Incident Management
 
@@ -97,14 +97,30 @@ Real desktop captures (`1440×900`) from the running React + Express + MySQL 8.0
 | :---: | :---: |
 | ![Tickets List](docs/assets/screenshots/03-tickets-list.png) | ![Ticket Detail](docs/assets/screenshots/04-ticket-detail.png) |
 
-| 💻 IT Assets Directory (30 Devices) | 🚨 Infrastructure Incidents |
+| 📎 Ticket Attachments (Local / S3 AES256) | ➕ Create Support Ticket |
 | :---: | :---: |
-| ![Assets Inventory](docs/assets/screenshots/05-assets-inventory.png) | ![Infrastructure Incidents](docs/assets/screenshots/06-incidents.png) |
+| ![Ticket Attachments](docs/assets/screenshots/18-ticket-attachments.png) | ![Create Support Ticket](docs/assets/screenshots/12-create-ticket.png) |
+
+| 💻 IT Assets Directory (30 Devices) | 🖥️ 10-Tab Endpoint / Asset Detail |
+| :---: | :---: |
+| ![Assets Inventory](docs/assets/screenshots/05-assets-inventory.png) | ![Asset Detail](docs/assets/screenshots/13-asset-detail.png) |
+
+| 🚨 Infrastructure Incidents | 🔍 Incident Detail & Root Cause |
+| :---: | :---: |
+| ![Infrastructure Incidents](docs/assets/screenshots/06-incidents.png) | ![Incident Detail](docs/assets/screenshots/14-incident-detail.png) |
 
 <details>
-<summary><b>📦 View More: Software Inventory, Microsoft 365 Licenses & Employee Assets</b></summary>
+<summary><b>📦 View More: Directory, Password Reset Center, Users, Notifications, Software & M365</b></summary>
 
 <br />
+
+| 👥 Employee Directory & AD Status | 🔑 Password Reset Center |
+| :---: | :---: |
+| ![Employee Directory](docs/assets/screenshots/17-employee-directory.png) | ![Password Reset Center](docs/assets/screenshots/16-password-reset-center.png) |
+
+| 🧑‍💼 Users & Technicians (Admin RBAC) | 🔔 Notifications Inbox |
+| :---: | :---: |
+| ![Users Management](docs/assets/screenshots/20-admin-users.png) | ![Notifications Inbox](docs/assets/screenshots/15-notifications.png) |
 
 | 📦 Software Inventory & Masked Keys | 🏢 Microsoft 365 E1 / E3 / E5 Licenses |
 | :---: | :---: |
