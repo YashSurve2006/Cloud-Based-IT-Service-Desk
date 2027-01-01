@@ -79,33 +79,7 @@
 <a id="architecture"></a>
 ## 🏗️ Architecture
 
-```mermaid
-flowchart TB
-    USR["Users (Admin / Technician / Employee)"] -->|"HTTPS (TLS 1.2+)"| CF["Amazon CloudFront (*.cloudfront.net)<br/>/api/* uncached • Static SPA cached"]
-
-    subgraph VPC["Custom VPC (10.0.0.0/16) — ap-southeast-2 (Sydney) • No NAT Gateway"]
-        subgraph PUB["Public Subnet (10.0.1.0/24)"]
-            subgraph EC2["EC2 t4g.micro (Ubuntu 24.04 • IMDSv2 • Zero SSH Port 22)"]
-                NGX["Nginx Reverse Proxy<br/>(X-Origin-Verify • Security Headers)"]
-                API["Node.js / Express API<br/>(PM2 • appuser • 127.0.0.1:5000)"]
-                DB[("MySQL 8.0 Loopback<br/>(127.0.0.1:3306 • 29 Tables)")]
-            end
-        end
-        subgraph OPT["Optional Option A (enable_rds = true)"]
-            RDS[("Private RDS MySQL 8.0<br/>(db.t4g.micro • 20 GB gp3)")]
-        end
-    end
-
-    CF -->|"Origin HTTP + X-Origin-Verify"| NGX
-    NGX -->|"Static SPA Build"| FE["frontend/dist"]
-    NGX -->|"/api/v1 Reverse Proxy"| API
-    API -->|"Option B (Default)"| DB
-    API -.->|"Option A (TLS, sg-app only)"| RDS
-    API -->|"IAM Role (SSE AES256 / Presigned GET)"| S3["Amazon S3 (Private Bucket)<br/>tickets/* • backups/mysql/* • releases/*"]
-    API -.->|"Optional IAM Role (sns:Publish)"| SNS["Amazon SNS (2 Standard Topics)"]
-    API -->|"Log Shipping (14-day retention)"| CW["Amazon CloudWatch Logs & Alarms"]
-    ADM["Admin Operator"] -.->|"AWS SSM Session Manager"| EC2
-```
+![CloudDesk ITSM AWS Architecture Diagram](docs/assets/architecture.svg)
 
 ---
 
@@ -114,54 +88,15 @@ flowchart TB
 
 ### Ticket Lifecycle State Machine
 
-```mermaid
-stateDiagram-v2
-    [*] --> OPEN: Employee / Admin creates ticket
-    OPEN --> ASSIGNED: Admin assigns / Tech self-assigns
-    ASSIGNED --> IN_PROGRESS: Work begins
-    IN_PROGRESS --> RESOLVED: Mandatory resolution note
-    RESOLVED --> CLOSED: Confirmed complete
-    RESOLVED --> REOPENED: Issue persists (with reopen note)
-    CLOSED --> REOPENED: Within reopen window
-    REOPENED --> IN_PROGRESS: Re-investigation
-    REOPENED --> RESOLVED: Fixed & verified
-```
+![Ticket Lifecycle State Machine](docs/assets/ticket-lifecycle.svg)
 
 ### Zero-localStorage Auth & Refresh-Token Rotation
 
-```mermaid
-sequenceDiagram
-    participant UI as React SPA (Memory Only)
-    participant API as Express API (/api/v1)
-    participant DB as MySQL (refresh_tokens)
-
-    UI->>API: POST /auth/login (email + password)
-    API->>DB: Verify bcrypt (cost 12) & store HMAC-SHA256 refresh hash
-    API-->>UI: 15m JWT Access Token (JSON) + HttpOnly Secure Refresh Cookie
-
-    Note over UI,API: When 15m access token expires...
-    UI->>API: POST /auth/refresh (Cookie + Origin check)
-    API->>DB: Rotate token & record replaced_by_hash
-    alt Already rotated token reused (Attack!)
-        API->>DB: Revoke entire user session family
-        API-->>UI: 401 Unauthorized (Cookie cleared)
-    else Valid token
-        API-->>UI: New 15m JWT + New rotated HttpOnly cookie
-    end
-```
+![Zero-localStorage Auth & Refresh-Token Rotation](docs/assets/auth-flow.svg)
 
 ### Safe Build, Release & Deployment Pipeline
 
-```mermaid
-flowchart LR
-    DEV["Local Code"] --> LINT["npm run lint<br/>(0 Errors)"]
-    LINT --> TEST["82/82 Tests<br/>(Unit + Live MySQL)"]
-    TEST --> BKP["BOM-Free MySQL Backup<br/>+ Isolated Restore Verify"]
-    BKP --> PKG["build-release.ps1<br/>(414.4 KB • SHA-256 • No .env)"]
-    PKG --> S3R["Private S3 releases/<br/>(14-day expiry)"]
-    S3R --> SSM["EC2 via SSM<br/>deploy-app.sh"]
-    SSM --> CHK["verify-deployment.mjs<br/>(HTTP / DB / Auth / Headers)"]
-```
+![Safe Build, Release & Deployment Pipeline](docs/assets/deploy-pipeline.svg)
 
 ---
 

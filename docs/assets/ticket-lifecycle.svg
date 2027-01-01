@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 290" width="1100" height="290" role="img" aria-label="Ticket Lifecycle State Machine">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
+    </marker>
+    <marker id="aWarn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb923c" />
+    </marker>
+  </defs>
+
+  <rect width="1100" height="290" rx="18" fill="#0f172a" />
+  <rect x="1" y="1" width="1098" height="288" rx="18" fill="none" stroke="#1e293b" stroke-width="2" />
+
+  <text x="36" y="40" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="20" font-weight="800" fill="#f8fafc">Ticket Lifecycle State Machine</text>
+  <text x="36" y="61" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" fill="#94a3b8">Transactional TKT-YYYY-XXXX IDs  •  SLA Due-Date Tracking  •  Immutable ticket_history Timeline</text>
+
+  <!-- Main Row Nodes -->
+  <rect x="44" y="102" width="142" height="58" rx="12" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2" />
+  <text x="115" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800" fill="#eff6ff">OPEN</text>
+  <text x="115" y="147" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#bfdbfe">Created by user</text>
+
+  <rect x="252" y="102" width="154" height="58" rx="12" fill="#312e81" stroke="#818cf8" stroke-width="2" />
+  <text x="329" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800" fill="#eef2ff">ASSIGNED</text>
+  <text x="329" y="147" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#c7d2fe">Admin / Tech claim</text>
+
+  <rect x="472" y="102" width="164" height="58" rx="12" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2" />
+  <text x="554" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800" fill="#e0f2fe">IN_PROGRESS</text>
+  <text x="554" y="147" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#bae6fd">Active troubleshooting</text>
+
+  <rect x="702" y="102" width="154" height="58" rx="12" fill="#14532d" stroke="#4ade80" stroke-width="2" />
+  <text x="779" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800" fill="#dcfce7">RESOLVED</text>
+  <text x="779" y="147" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#bbf7d0">Resolution note req.</text>
+
+  <rect x="922" y="102" width="136" height="58" rx="12" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+  <text x="990" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800" fill="#f1f5f9">CLOSED</text>
+  <text x="990" y="147" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#cbd5e1">Confirmed done</text>
+
+  <!-- REOPENED Node -->
+  <rect x="598" y="206" width="192" height="54" rx="12" fill="#7c2d12" stroke="#fb923c" stroke-width="2" />
+  <text x="694" y="232" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800" fill="#ffedd5">REOPENED</text>
+  <text x="694" y="248" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#fed7aa">Mandatory reopen note</text>
+
+  <!-- Forward Arrows -->
+  <line x1="186" y1="131" x2="250" y2="131" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#a2)" />
+  <line x1="406" y1="131" x2="470" y2="131" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#a2)" />
+  <line x1="636" y1="131" x2="700" y2="131" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#a2)" />
+  <line x1="856" y1="131" x2="920" y2="131" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#a2)" />
+
+  <!-- Reopen Paths -->
+  <path d="M 779 160 L 779 190 L 732 204" fill="none" stroke="#fb923c" stroke-width="2" marker-end="url(#aWarn)" />
+  <path d="M 990 160 L 990 233 L 792 233" fill="none" stroke="#fb923c" stroke-width="2" marker-end="url(#aWarn)" />
+  <text x="900" y="224" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#fed7aa">Within reopen window</text>
+
+  <path d="M 598 233 L 554 233 L 554 162" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#a2)" />
+  <text x="488" y="224" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#bae6fd">Re-investigate</text>
+</svg>

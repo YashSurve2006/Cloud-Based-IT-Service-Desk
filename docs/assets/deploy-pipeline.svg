@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 185" width="1100" height="185" role="img" aria-label="Safe Build, Release, and Deployment Pipeline">
+  <defs>
+    <marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+  </defs>
+
+  <rect width="1100" height="185" rx="18" fill="#0f172a" />
+  <rect x="1" y="1" width="1098" height="183" rx="18" fill="none" stroke="#1e293b" stroke-width="2" />
+
+  <text x="36" y="38" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="19" font-weight="800" fill="#f8fafc">Safe Build, Backup, Release &amp; Deployment Pipeline</text>
+
+  <g font-family="Segoe UI, Inter, Arial, sans-serif" text-anchor="middle">
+    <rect x="28" y="66" width="126" height="82" rx="12" fill="#1e293b" stroke="#60a5fa" stroke-width="1.6" />
+    <text x="91" y="99" font-size="13" font-weight="700" fill="#eff6ff">1. Lint</text>
+    <text x="91" y="119" font-size="11" fill="#93c5fd">npm run lint</text>
+    <text x="91" y="135" font-size="10.5" fill="#4ade80">0 errors</text>
+
+    <rect x="182" y="66" width="134" height="82" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="1.6" />
+    <text x="249" y="99" font-size="13" font-weight="700" fill="#d1fae5">2. Test</text>
+    <text x="249" y="119" font-size="11" fill="#86efac">82 / 82 passing</text>
+    <text x="249" y="135" font-size="10.5" fill="#cbd5e1">Unit + Live MySQL</text>
+
+    <rect x="344" y="66" width="144" height="82" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="1.6" />
+    <text x="416" y="99" font-size="13" font-weight="700" fill="#fef3c7">3. DB Backup</text>
+    <text x="416" y="119" font-size="11" fill="#fcd34d">BOM-free UTF-8</text>
+    <text x="416" y="135" font-size="10.5" fill="#cbd5e1">Restore verified</text>
+
+    <rect x="516" y="66" width="144" height="82" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-width="1.6" />
+    <text x="588" y="99" font-size="13" font-weight="700" fill="#ede9fe">4. Package</text>
+    <text x="588" y="119" font-size="11" fill="#c4b5fd">build-release.ps1</text>
+    <text x="588" y="135" font-size="10.5" fill="#cbd5e1">414.4 KB • No .env</text>
+
+    <rect x="688" y="66" width="132" height="82" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="1.6" />
+    <text x="754" y="99" font-size="13" font-weight="700" fill="#fef3c7">5. S3 Stage</text>
+    <text x="754" y="119" font-size="11" fill="#fcd34d">releases/</text>
+    <text x="754" y="135" font-size="10.5" fill="#cbd5e1">14-day expiry</text>
+
+    <rect x="848" y="66" width="106" height="82" rx="12" fill="#1e293b" stroke="#2dd4bf" stroke-width="1.6" />
+    <text x="901" y="99" font-size="13" font-weight="700" fill="#ccfbf1">6. Deploy</text>
+    <text x="901" y="119" font-size="11" fill="#99f6e4">SSM + PM2</text>
+    <text x="901" y="135" font-size="10.5" fill="#cbd5e1">Nginx reload</text>
+
+    <rect x="982" y="66" width="90" height="82" rx="12" fill="#14532d" stroke="#4ade80" stroke-width="1.6" />
+    <text x="1027" y="99" font-size="13" font-weight="700" fill="#dcfce7">7. Verify</text>
+    <text x="1027" y="119" font-size="10.5" fill="#bbf7d0">Health &amp;</text>
+    <text x="1027" y="135" font-size="10.5" fill="#bbf7d0">401/404</text>
+  </g>
+
+  <line x1="154" y1="107" x2="180" y2="107" stroke="#38bdf8" stroke-width="2" marker-end="url(#a4)" />
+  <line x1="316" y1="107" x2="342" y2="107" stroke="#38bdf8" stroke-width="2" marker-end="url(#a4)" />
+  <line x1="488" y1="107" x2="514" y2="107" stroke="#38bdf8" stroke-width="2" marker-end="url(#a4)" />
+  <line x1="660" y1="107" x2="686" y2="107" stroke="#38bdf8" stroke-width="2" marker-end="url(#a4)" />
+  <line x1="820" y1="107" x2="846" y2="107" stroke="#38bdf8" stroke-width="2" marker-end="url(#a4)" />
+  <line x1="954" y1="107" x2="980" y2="107" stroke="#38bdf8" stroke-width="2" marker-end="url(#a4)" />
+</svg>
