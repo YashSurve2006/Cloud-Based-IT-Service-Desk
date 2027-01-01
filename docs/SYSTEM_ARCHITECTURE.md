@@ -62,14 +62,15 @@ IT-Service-Desk/                            # Workspace root (j:\Cloud-Based IT 
 ├── .gitignore                              # Secrets, node_modules, dist, tfstate, logs
 ├── README.md                               # Root overview & documentation index
 │
-├── docs/                                   # Phase 1 — Architecture & Design Docs
-│   ├── PROJECT_OVERVIEW.md
+├── docs/                                   # Active Architecture, Security & AWS Docs
 │   ├── SYSTEM_ARCHITECTURE.md
 │   ├── DATABASE_DESIGN.md
 │   ├── API_SPECIFICATION.md
-│   ├── AWS_ARCHITECTURE.md
 │   ├── SECURITY_PLAN.md
-│   └── DEVELOPMENT_ROADMAP.md
+│   ├── AWS_DEPLOYMENT_AUDIT.md
+│   ├── AWS_COST_ESTIMATE.md
+│   ├── AWS_DEPLOYMENT_GUIDE.md
+│   └── DEPLOYMENT_STATUS.md
 │
 ├── frontend/                               # Phase 2+ — React + Vite + Tailwind SPA
 │   ├── .env.example                        # VITE_API_BASE_URL=/api/v1

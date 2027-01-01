@@ -392,11 +392,6 @@ AWS_SNS_CRITICAL_TOPIC_ARN=
 | [docs/DATABASE_DESIGN.md](docs/DATABASE_DESIGN.md) | 3NF MySQL schema design, ERD & indexing |
 | [docs/API_SPECIFICATION.md](docs/API_SPECIFICATION.md) | REST `/api/v1` contract across all modules |
 | [docs/SECURITY_PLAN.md](docs/SECURITY_PLAN.md) | STRIDE threat model, OWASP defenses & upload pipeline |
-| [docs/AUTHENTICATION_IMPLEMENTATION.md](docs/AUTHENTICATION_IMPLEMENTATION.md) | JWT & refresh-token rotation implementation details |
-| [docs/AWS_ARCHITECTURE.md](docs/AWS_ARCHITECTURE.md) | Original cloud architecture blueprint |
-| [docs/LOCAL_SETUP.md](docs/LOCAL_SETUP.md) | Local development setup & troubleshooting |
-| [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md) | Vision, objectives, FR/NFR requirements |
-| [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md) | Delivery roadmap & CA-II evidence checklist |
 
 ---
 
